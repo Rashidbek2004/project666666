@@ -1,4 +1,4 @@
-import { GetToken } from "./token";
+import { baseUrl, GetToken } from "./token";
 
 export const getCategory = () => {
   const requestOptions = {
@@ -6,16 +6,13 @@ export const getCategory = () => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/product/categories/",
-    requestOptions
-  )
+  return fetch(`${baseUrl}/product/categories/`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       return result;
     })
     .catch((error) => {
-      return console.error(error);
+      return error;
     });
 };
 
@@ -25,10 +22,7 @@ export const getProductData = () => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/product/list/",
-    requestOptions
-  )
+  return fetch(`${baseUrl}/product/list/`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       return result;
@@ -37,7 +31,7 @@ export const getProductData = () => {
       return error;
     });
 };
-export const Register = (name, email, password) => {
+export const Register = (name, email, password, addres) => {
   const myHeaders = new Headers();
   myHeaders.append("Content-Type", "application/json");
 
@@ -54,10 +48,7 @@ export const Register = (name, email, password) => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/user/register/",
-    requestOptions
-  )
+  return fetch(`${baseUrl}/user/register/`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       return result;
@@ -67,8 +58,8 @@ export const Register = (name, email, password) => {
     });
 };
 
-export const LoginFunction = (email, password) => {
-  console.log(email, password);
+export const LoginFunction = (email, password, addres) => {
+  console.log(email, password, addres);
 
   const myHeaders = new Headers();
   myHeaders.append("Content-Type", "application/json");
@@ -85,10 +76,7 @@ export const LoginFunction = (email, password) => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/user/token/",
-    requestOptions
-  )
+  return fetch(`${baseUrl}/user/token/`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       return result;
@@ -108,10 +96,7 @@ export const GetUserData = () => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/user/detail/",
-    requestOptions
-  )
+  return fetch(`${baseUrl}/user/detail/`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       return result;
@@ -119,18 +104,18 @@ export const GetUserData = () => {
     .catch((error) => console.error(error));
 };
 
-export const UserUpdate = (firstName, lastName, email, addres) => {
+export const UserUpdate = (firstName, lastName, email) => {
   const myHeaders = new Headers();
   myHeaders.append("Content-Type", "application/json");
   myHeaders.append("Authorization", `Bearer ${GetToken()}`);
 
   const raw = JSON.stringify({
-    first_name: firstName,
-    last_name: lastName,
-    email: email,
-    phone: "",
-    address: addres,
-    password: "string",
+    first_name: "rashidbek1",
+    last_name: "rasulov",
+    email: "rasulov1@gmail.com",
+    phone: "+998504445547",
+    address: "Fergana",
+    password: "rasulov",
   });
 
   const requestOptions = {
@@ -140,15 +125,8 @@ export const UserUpdate = (firstName, lastName, email, addres) => {
     redirect: "follow",
   };
 
-  return fetch(
-    "https://ecommercev01.pythonanywhere.com/user/update-profile/",
-    requestOptions
-  )
-    .then((response) => response.json())
-    .then((result) => {
-      return result;
-    })
-    .catch((error) => {
-      return error;
-    });
+  fetch(`${baseUrl}/user/update-profile/`, requestOptions)
+    .then((response) => response.text())
+    .then((result) => console.log(result))
+    .catch((error) => console.error(error));
 };

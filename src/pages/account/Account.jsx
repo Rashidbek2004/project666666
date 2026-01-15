@@ -7,6 +7,7 @@ const Account = () => {
   const [lastName, setlastName] = useState();
   const [email, setEmail] = useState();
   const [addres, setAddres] = useState();
+  const [passWord, setPassWord] = useState();
   useEffect(() => {
     GetUserData().then((info) => {
       setFirstName(info?.first_name);
@@ -104,27 +105,29 @@ const Account = () => {
                       placeholder="Kingston, 5236, United State"
                     />
                   </div>
-                </form>
-              </div>
-
-              <div className="Password">
-                Password Changes
-                <form action="">
-                  <input type="text" placeholder="Current Passwod" />
-                  <input type="text" placeholder="New Passwod" />
-                  <input type="text" placeholder="Confirm New Passwod" />
-                </form>
-              </div>
-              <div className="AccButtons">
-                <div className="AccButton"></div>
-                <div className="accBtn">
-                  <div className="AccButton">
-                    <button className="cancel">Cancel</button>
+                  <div className="Password">
+                    {/* Password Changes */}
+                    <input
+                      onInput={(e) => {
+                        setPassword;
+                      }}
+                      type="text"
+                      placeholder="Current  Passwod"
+                    />
+                    <input type="text" placeholder="New Passwod" />
+                    <input type="text" placeholder="Confirm New Passwod" />
                   </div>
-                  <div className="AccButton">
-                    <button className="save">Save Changes</button>
+                  <div className="AccButtons">
+                    <div className="accBtn">
+                      <div className="AccButton">
+                        <button className="cancel">Cancel</button>
+                      </div>
+                      <div className="AccButton">
+                        <button className="save">Save Changes</button>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </form>
               </div>
             </div>
           </div>

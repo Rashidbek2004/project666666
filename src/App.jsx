@@ -20,7 +20,9 @@ const App = () => {
   const [modal, setModal] = useState(false);
   const [categoryData, setCategoryData] = useState();
   const [productData, setProductData] = useState();
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(
+    localStorage.getItem("ShopToken") ? localStorage.getItem("ShopToken") : null
+  );
   useEffect(() => {
     getCategory()?.then((data) => {
       setCategoryData(data);
@@ -34,7 +36,12 @@ const App = () => {
   return (
     <>
       <BrowserRouter>
-        <Navbar modal={modal} setModal={setModal} token={token}  setToken={setToken} />
+        <Navbar
+          modal={modal}
+          setModal={setModal}
+          token={token}
+          setToken={setToken}
+        />
         <Routes>
           <Route
             path="/"
@@ -47,7 +54,9 @@ const App = () => {
           <Route path="/SignUp" element={<SignUp />} />
           <Route
             path="/Login"
-            element={<Login count={count} setCount={setCount} setToken={setToken} />}
+            element={
+              <Login count={count} setCount={setCount} setToken={setToken} />
+            }
           />
           <Route path="/account" element={<Account />} />
           <Route path="/PruductDetail" element={<ProductDetail />} />

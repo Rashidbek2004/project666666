@@ -4,6 +4,7 @@ import About from "../about/About";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Register } from "../../servises";
+import { toast, ToastContainer } from "react-toastify";
 const SignUp = () => {
   const [name, setName] = useState();
   const [email, setEmail] = useState();
@@ -11,6 +12,7 @@ const SignUp = () => {
   const navigate = useNavigate();
   return (
     <div className="signUp">
+      <ToastContainer position="top-right" autoClose={3000} />
       <div className="container">
         <div className="rows">
           <div className="images">
@@ -22,18 +24,29 @@ const SignUp = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                Register(name, email, password).then((info) => {
-                  if (
-                    info?.message ==
-                    "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tkazildi."
-                  )
-                    setName("");
-                  setEmail("");
-                  setPassword("");
-                  navigate("/login");
-                });
+
+                Register(name, email, password)
+                  .then((info) => {
+                    if (
+                      info?.message ===
+                      "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tkazildi."
+                    ) {
+                      toast.success("Ro'yxatdan muvaffaqiyatli o'tdingiz ✅");
+
+                      setName("");
+                      setEmail("");
+                      setPassword("");
+                      setTimeout(() => {
+                        navigate("/login");
+                      }, 1500);
+                    } else {
+                      toast.error(info?.message || "Xatolik yuz berdi ❌");
+                    }
+                  })
+                  .catch(() => {
+                    toast.error("Server bilan muammo ❌");
+                  });
               }}
-              action=""
             >
               <input
                 value={name}
@@ -62,6 +75,7 @@ const SignUp = () => {
                 required
                 placeholder="Password"
               />
+
               <div className="btn">
                 <button>Create Account</button>
               </div>

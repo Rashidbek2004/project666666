@@ -4,13 +4,16 @@ import ProductDetail from "../prouductDetail/ProductDetail";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { LoginFunction, Register } from "../../servises";
+import { toast, ToastContainer } from "react-toastify";
 const Login = ({ count, setCount, setToken }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
+  const [addres, setAddres] = useState();
   return (
     <>
       <div className="signUp">
+        <ToastContainer position="top-right" autoClose={3000} />
         <div className="container">
           <div className="rows">
             <div className="images">
@@ -23,11 +26,20 @@ const Login = ({ count, setCount, setToken }) => {
                 action=""
                 onSubmit={(e) => {
                   e.preventDefault();
-                  LoginFunction(email, password).then((info) => {
+                  LoginFunction(email, password, addres).then((info) => {
                     if (info?.access) {
+                      toast.success("Ro'yxatdan muvaffaqiyatli o'tdingiz ✅");
                       localStorage.setItem("ShopToken", info?.access);
-                      navigate("/");
-                      setToken(info?.access)
+                      setTimeout(() => {
+                        navigate("/");
+                      }, 1000);
+                      setToken(info?.access);
+                    } else {
+                      toast
+                        .error(info?.message || "Xatolik yuz berdi ❌")
+                        .catch(() => {
+                          toast.error("Server bilan muammo ❌");
+                        });
                     }
                   });
                 }}
@@ -36,16 +48,21 @@ const Login = ({ count, setCount, setToken }) => {
                   onInput={(e) => {
                     setEmail(e.target.value);
                   }}
-                  type="text" required
+                  type="text"
+                  required
                   placeholder="Email or Phone Number"
                 />
-                <input 
+                <input
                   onInput={(e) => {
                     setPassword(e.target.value);
                   }}
-                  type="text" required
+                  type="text"
+                  required
                   placeholder="Password"
                 />
+                <input value={addres} onInput={(e)=>{
+                  setAddres(e.target.value)
+                }} type="text" placeholder="Address"/>
                 <div className="btns22">
                   <button className="OneBtn">login</button>
                   <button className="TwoBtn">Forget Password?</button>
