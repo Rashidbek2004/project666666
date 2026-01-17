@@ -60,13 +60,8 @@
 }
 
 .navbar ul a:hover {
-  background-color: red;
-  padding: 2px 8px;
-  border-top-right-radius: 20px;
-  border-bottom-left-radius: 20px;
-  color: white;
-  transform-style: preserve-3d;
-  text-decoration: line-through;
+  color: red;
+  margin: 1px;
 }
 
 .navbar .icons {
@@ -137,16 +132,16 @@
   text-decoration: none;
   color: white;
 }
-.icons .icon{
+.icons .icon {
   color: gray;
   cursor: pointer;
 }
 
-.loremWishlist{
+.loremWishlist {
   margin-bottom: 20px;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
   color: gray;
 }
-.cart1{
+.cart1 {
   color: gray;
 }

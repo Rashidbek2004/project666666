@@ -13,7 +13,7 @@ const Login = ({ count, setCount, setToken }) => {
   return (
     <>
       <div className="signUp">
-        <ToastContainer position="top-right" autoClose={3000} />
+        <ToastContainer position="top-right" autoClose={2000} />
         <div className="container">
           <div className="rows">
             <div className="images">
@@ -28,7 +28,7 @@ const Login = ({ count, setCount, setToken }) => {
                   e.preventDefault();
                   LoginFunction(email, password, addres).then((info) => {
                     if (info?.access) {
-                      toast.success("Ro'yxatdan muvaffaqiyatli o'tdingiz ✅");
+                      toast.success("Ro'yxatdan muvaffaqiyatli o'tdingiz");
                       localStorage.setItem("ShopToken", info?.access);
                       setTimeout(() => {
                         navigate("/");

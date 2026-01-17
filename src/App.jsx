@@ -16,13 +16,14 @@ import CartDetail from "./components/cartDetail/CartDetail";
 import ChekOut from "./components/checkOut/ChekOut";
 import Error from "./components/error/Error";
 const App = () => {
-  const [counter, setCounter] = useState("10");
   const [modal, setModal] = useState(false);
   const [categoryData, setCategoryData] = useState();
   const [productData, setProductData] = useState();
   const [token, setToken] = useState(
     localStorage.getItem("ShopToken") ? localStorage.getItem("ShopToken") : null
   );
+  const [product, setProduct] = useState(null);
+  const [count, setCount] = useState(1);
   useEffect(() => {
     getCategory()?.then((data) => {
       setCategoryData(data);
@@ -32,7 +33,7 @@ const App = () => {
       setProductData(data);
     });
   }, []);
-  const [count, setCount] = useState(3);
+
   return (
     <>
       <BrowserRouter>
@@ -52,21 +53,14 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />
           <Route path="/SignUp" element={<SignUp />} />
-          <Route
-            path="/Login"
-            element={
-              <Login count={count} setCount={setCount} setToken={setToken} />
-            }
-          />
+          <Route path="/Login" element={<Login setToken={setToken} />} />
           <Route path="/account" element={<Account />} />
-          <Route path="/PruductDetail" element={<ProductDetail />} />
-          <Route path="/wishlist" element={<Wishlist />} />
           <Route
-            path="/CartDetail"
-            element={<CartDetail />}
-            counter={counter}
-            setCounter={setCounter}
+            path="/PruductDetail/:id"
+            element={<ProductDetail count={count} setCount={setCount} />}
           />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/CartDetail" element={<CartDetail />} />
           <Route path="/chekOut" element={<ChekOut />} />
           <Route path="*" element={<Error />} />
         </Routes>

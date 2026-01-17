@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const Box = ({ item }) => {
   return (
     <>
-      <Link to={"/PruductDetail"} className="cardBox">
+      <Link to={`/PruductDetail/${item.id}`} className="cardBox">
         <div to={"/CartDetail"} className="bten">
           <button>Add To Cart</button>
         </div>

@@ -1,51 +1,51 @@
 import { FaRegHeart, FaStar } from "react-icons/fa6";
 import "./ProductDetail.css";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getProductDetail } from "../../servises";
+import { baseUrl } from "../../servises/token";
 const ProductDetail = ({ count, setCount }) => {
-  const [mainImg, setMainImg] = useState(" /imgs/Frame 894.png");
+  const [mainImg, setMainImg] = useState("");
+  const [product, setProduct] = useState();
+  const { id } = useParams();
+  console.log(id);
+  useEffect(() => {
+    getProductDetail(id)?.then((data) => {
+      console.log(data);
+      setMainImg(data?.pictures[0].file);
+      setProduct(data);
+    });
+  }, [id]);
   return (
-    <div div className="ProductDetail">
+    <div className="ProductDetail">
       <div className="container">
         <div className="proInfo">
-          <Link to={"/account"} className="grey">Account</Link>/<h3 className="grey">Gaming</h3>/
-          <h3>Havic HV G-92 Gamepad</h3>
+          <Link to={"/account"} className="grey">
+            Account
+          </Link>
+          /<h3 className="grey">Gaming</h3>/<h4>Havic HV G-92 Gamepad</h4>
         </div>
+
         <div className="allGemepad">
           <div className="detailInfo">
             <div className="detailImgs">
               <div className="detailImg">
-                <img
-                  onClick={() => {
-                    setMainImg("/imgs/Frame 895.png");
-                  }}
-                  src="/imgs/Frame 895.png"
-                  alt=""
-                />
-                <img
-                  onClick={() => {
-                    setMainImg("/imgs/Frame 896.png");
-                  }}
-                  src="/imgs/Frame 896.png"
-                  alt=""
-                />
-                <img
-                  onClick={() => {
-                    setMainImg("/imgs/Frame 897.png");
-                  }}
-                  src="/imgs/Frame 897.png"
-                  alt=""
-                />
-                <img
-                  onClick={() => {
-                    setMainImg("/imgs/Frame 919.png");
-                  }}
-                  src="/imgs/Frame 919.png"
-                  alt=""
-                />
+                {product?.pictures?.map((item) => {
+                  return (
+                    <div className="proImg">
+                      <img
+                        onClick={() => {
+                          setMainImg(item.file);
+                        }}
+                        src={`${baseUrl}${item.file}`}
+                        alt=""
+                      />
+                    </div>
+                  );
+                })}
               </div>
               <div className="detailImg1">
-                <img src={mainImg} alt="" />
+                <img src={`${baseUrl}${mainImg}`} alt="" />
               </div>
             </div>
             <div className="productInfo">

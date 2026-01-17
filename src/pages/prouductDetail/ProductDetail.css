@@ -1,33 +1,33 @@
 .container .proInfo {
+  width: 50%;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 40px;
 }
-
- 
+.ProductDetail {
+  width: 80%;
+  margin: 0 auto;
+}
 .container .proInfo .grey {
   color: gray;
 }
 .detailInfo .detailImgs {
-  width: 75%;
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
 }
 .detailInfo .detailImgs .detailImg {
-  width: 35%;
-  height: 565px;
+  width: 28%;
   display: flex;
   gap: 20px;
   flex-direction: column;
-  margin-top: 15px;
+  margin-top: 20px;
 }
 .detailInfo .detailImgs .detailImg img {
   width: 100%;
 }
 .detailInfo .detailImgs .detailImg1 {
-  width: 100%;
+  width: 60%;
   height: 558px;
   text-align: center;
   margin-top: 75px;
@@ -36,7 +36,7 @@
   width: 100%;
 }
 .allGemepad {
-  width: 78%;
+  width: 100%;
   margin: 0 auto;
 }
 .productIcons {
@@ -60,9 +60,17 @@
   gap: 40px;
 }
 .productInfo {
-  width: 56%;
+  width: 70%;
   margin-top: 40px;
 }
+.proImg {
+  width: 36%;
+}
+
+.proImg img {
+  width: 100%;
+}
+
 .rewiew {
   color: gray;
   font-size: 20px;
@@ -159,5 +167,6 @@
   margin-top: 30px;
 }
 .deatilPhoto img {
-  width: 100%;
+  width: 80%;
 }
+

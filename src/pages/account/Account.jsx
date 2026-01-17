@@ -106,7 +106,6 @@ const Account = () => {
                     />
                   </div>
                   <div className="Password">
-                    {/* Password Changes */}
                     <input
                       onInput={(e) => {
                         setPassword;
