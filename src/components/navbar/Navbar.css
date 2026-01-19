@@ -22,9 +22,9 @@
   display: flex;
 }
 .navbar .logo h1 span {
-  animation: 2.8s ease-in-out infinite linear;
+  animation: 3s ease-in-out infinite linear;
   animation-name: anim;
-  animation-delay: 3s;
+  animation-delay: 10s;
 }
 
 .navbar .logo h1 {
@@ -35,10 +35,12 @@
 
 @keyframes anim {
   0% {
-    transform: rotateY(360deg);
+    transform: translateY(-70px);
+    color: rgba(128, 128, 128, 0)
   }
   100% {
-    transform: rotateY(0deg);
+    transform: rotateY(360deg);
+    color: rgba(0, 0, 0, 0.568);
   }
 }
 

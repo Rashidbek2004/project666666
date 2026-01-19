@@ -8,12 +8,12 @@ import Explore from "../../components/explore/Explore";
 import Arrival from "../arrival/Arrival";
 import Deliver from "../deliver/Deliver";
 
-const HomePage = ({categoryData, productData}) => {
+const HomePage = ({ categoryData, productData, token, setToken }) => {
   return (
     <>
-      <Hero categoryData={categoryData}/>
-      <Sales productData={productData}/>
-      <Categoy categoryData={categoryData}/>
+      <Hero categoryData={categoryData} />
+      <Sales productData={productData} token={token} setToken={setToken} />
+      <Categoy categoryData={categoryData} />
       {/* <Sales productData={productData}/> */}
 
       <Music />

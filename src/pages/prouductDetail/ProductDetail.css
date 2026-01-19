@@ -23,6 +23,7 @@
   flex-direction: column;
   margin-top: 20px;
 }
+
 .detailInfo .detailImgs .detailImg img {
   width: 100%;
 }
@@ -32,6 +33,7 @@
   text-align: center;
   margin-top: 75px;
 }
+
 .detailInfo .detailImgs .detailImg1 img {
   width: 100%;
 }
@@ -169,4 +171,3 @@
 .deatilPhoto img {
   width: 80%;
 }
-

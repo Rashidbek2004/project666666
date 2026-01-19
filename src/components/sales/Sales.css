@@ -64,7 +64,7 @@
   border: none;
 }
 .cards .cardBox {
-  width: 24%;
+  width: 23%;
   height: 420px;
   padding: 10px;
   margin-bottom: 20px;
@@ -88,7 +88,7 @@
 }
 .cards .cardBox .image img {
   width: 100%;
-  margin-top: 22px;
+  /* margin-top: 22px; */
 }
 
 .cards .cardBox h4 {

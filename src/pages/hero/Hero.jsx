@@ -14,7 +14,9 @@ const Hero = ({ categoryData }) => {
       <div className="container">
         {categoryData?.map((item) => {
           return (
+            
             <div className="writes">
+              
               <img src={item?.image} alt="" />
               <div className="write">
                 <h2>{item?.title}</h2>

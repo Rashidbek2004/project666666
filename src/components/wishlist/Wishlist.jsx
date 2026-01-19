@@ -1,9 +1,9 @@
 import Wishlistbox from "../wishlistBox/Wishlistbox";
-import "./Wishlist.css"
+import "./Wishlist.css";
 const Wishlist = () => {
   return (
     <div className="loremm">
-      <Wishlistbox/>
+      <Wishlistbox  />
     </div>
   );
 };

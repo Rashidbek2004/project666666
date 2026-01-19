@@ -8,7 +8,6 @@ const ProductDetail = ({ count, setCount }) => {
   const [mainImg, setMainImg] = useState("");
   const [product, setProduct] = useState();
   const { id } = useParams();
-  console.log(id);
   useEffect(() => {
     getProductDetail(id)?.then((data) => {
       console.log(data);
@@ -23,7 +22,8 @@ const ProductDetail = ({ count, setCount }) => {
           <Link to={"/account"} className="grey">
             Account
           </Link>
-          /<h3 className="grey">Gaming</h3>/<h4>Havic HV G-92 Gamepad</h4>
+          /<h3 className="grey">Gaming</h3>/
+          <h4 className="padgame">Havic HV G-92 Gamepad</h4>
         </div>
 
         <div className="allGemepad">

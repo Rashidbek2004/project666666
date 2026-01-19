@@ -7,7 +7,7 @@ import { ImCancelCircle } from "react-icons/im";
 import { FaStar } from "react-icons/fa6";
 import { TbLogout2 } from "react-icons/tb";
 import { GetToken } from "../../servises/token";
-const Navbar = ({ modal, setModal, counter, setcounter, token, setToken }) => {
+const Navbar = ({ modal, setModal, counter, setcounter, token, setToken,productData }) => {
   return (
     <>
       <div className="nav">

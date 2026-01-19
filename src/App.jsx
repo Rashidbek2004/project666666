@@ -19,8 +19,11 @@ const App = () => {
   const [modal, setModal] = useState(false);
   const [categoryData, setCategoryData] = useState();
   const [productData, setProductData] = useState();
+
   const [token, setToken] = useState(
-    localStorage.getItem("ShopToken") ? localStorage.getItem("ShopToken") : null
+    localStorage.getItem("ShopToken")
+      ? localStorage.getItem("ShopToken")
+      : null,
   );
   const [product, setProduct] = useState(null);
   const [count, setCount] = useState(1);
@@ -47,7 +50,12 @@ const App = () => {
           <Route
             path="/"
             element={
-              <HomePage categoryData={categoryData} productData={productData} />
+              <HomePage
+                categoryData={categoryData}
+                productData={productData}
+                token={token}
+                setToken={setToken}
+              />
             }
           />
           <Route path="/contact" element={<Contact />} />
@@ -56,7 +64,7 @@ const App = () => {
           <Route path="/Login" element={<Login setToken={setToken} />} />
           <Route path="/account" element={<Account />} />
           <Route
-            path="/PruductDetail/:id"
+            path="/ProductDetail/:id"
             element={<ProductDetail count={count} setCount={setCount} />}
           />
           <Route path="/wishlist" element={<Wishlist />} />

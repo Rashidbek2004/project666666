@@ -4,17 +4,85 @@
   align-items: center;
   justify-content: space-between;
   margin: 0 auto;
-  margin-top: 40px;
+  margin-top: 50px;
 }
 
+
 .hero .container .writes {
+  width: 90%;
+  position: relative;
   margin-left: 22px;
   display: flex;
   align-items: center;
   gap: 4px;
-  z-index: 9999;
+  z-index: 1;
+  background-color: rgba(0, 255, 255, 0);
+  margin-bottom: 17px;
+  border-top-right-radius: 70px;
+  border-top-left-radius: 8px;
   margin-top: 30px;
+  padding: 1px 10px;
+  overflow: hidden;
+  box-shadow: 1px 1px 22px rgba(0, 0, 0, 0.171);
+  transition: 0.5s ease-in-out;
 }
+.hero .container .writes:hover{
+  background-color: rgba(0, 0, 0, 0.178);
+}
+
+
+/* Animated gradient border */
+.hero .container .writes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding:2px;
+  border-top-right-radius: 70px;
+  background: linear-gradient(
+    270deg,
+    white,
+    white,
+    white,
+     rgba(0, 0, 255, 0.692)
+  );
+  background-size: 600% 600%;
+  animation: borderMove 3s ease infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+/* Glow effekt */
+.hero .container .writes::after {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background: radial-gradient(
+    circle at top right,
+    rgba(0, 255, 255, 0.35),
+    transparent 60%
+  );
+  filter: blur(18px);
+  z-index: -2;
+}
+
+/* Animation */
+@keyframes borderMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .hero .container .writes .write {
   margin-top: 0px;
 }
@@ -36,22 +104,22 @@
 
 .swiper {
   width: 72%;
-  height: 370px;
+  height: 368px;
   margin-right: 30px;
   border-radius: 5px;
   box-shadow: 1px 1px 20px black;
   right: -10px;
-  top: -375px;
+  top: -386px;
 }
 
 .swiper-slide {
   text-align: center;
   font-size: 18px;
   background: #444;
-
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0px;
 }
 
 .swiper-slide img {

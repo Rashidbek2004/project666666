@@ -17,7 +17,7 @@
   transition: 1s ease-in-out;
 }
 .bten button {
-  width: 287px;
+  width: 275px;
   top: 220px;
   padding: 8px;
   background-color: black;
@@ -29,29 +29,28 @@
 }
 
 .likes {
-  display: flex;
+  align-items: center;
   gap: 10px;
+  margin-bottom: 10px;
+  display: flex;
   flex-wrap: wrap;
-  display: block;
-  position: fixed;
-  right: 10px;
 }
 .likes .like {
-  top: 8px;
-  right: -218px;
   font-size: 22px;
-  position: sticky;
-  z-index: 999;
   cursor: grab;
+  right: 10px;
+  position: relative;
+  left: 220px;
+  top: 10px;
 }
 
 .likee {
-  position: absolute;
-  z-index: 999;
   cursor: grab;
   top: 18px;
   right: 8px;
-
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .cardBox .buttons button {
@@ -64,9 +63,13 @@
   border-radius: 5px;
   padding: 4px 10px;
 }
-.hideEye{
-  position: absolute; 
-  top: 42px;
-  right: 8px;
+.hideEye {
   font-size: 25px;
+  position: absolute;
+  top: 20px;
+  right: 6px;
+}
+
+.like .likee.liked {
+  color: red;
 }

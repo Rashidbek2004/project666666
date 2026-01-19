@@ -8,7 +8,7 @@ export const getCategory = () => {
 
   return fetch(
     "https://ecommercev01.pythonanywhere.com/product/categories/",
-    requestOptions
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
@@ -20,14 +20,18 @@ export const getCategory = () => {
 };
 
 export const getProductData = () => {
+  const myHeaders = new Headers();
+  GetToken() ? myHeaders.append("Authorization", `Bearer ${GetToken()}`) : "";
+
   const requestOptions = {
     method: "GET",
+    headers: myHeaders,
     redirect: "follow",
   };
 
   return fetch(
     "https://ecommercev01.pythonanywhere.com/product/list/",
-    requestOptions
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
@@ -56,7 +60,7 @@ export const Register = (name, email, password, addres) => {
 
   return fetch(
     "https://ecommercev01.pythonanywhere.com/user/register/",
-    requestOptions
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
@@ -87,7 +91,7 @@ export const LoginFunction = (email, password) => {
 
   return fetch(
     "https://ecommercev01.pythonanywhere.com/user/token/",
-    requestOptions
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
@@ -110,7 +114,7 @@ export const GetUserData = () => {
 
   return fetch(
     "https://ecommercev01.pythonanywhere.com/user/detail/",
-    requestOptions
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
@@ -159,7 +163,33 @@ export const getProductDetail = (id) => {
 
   return fetch(
     `https://ecommercev01.pythonanywhere.com/product/detail/?product_id=${id}`,
-    requestOptions
+    requestOptions,
+  )
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    })
+    .catch((error) => {
+      return error;
+    });
+};
+
+export const GetLikeProduct = (id) => {
+  const myHeaders = new Headers();
+  myHeaders.append("Authorization", `Bearer ${GetToken()}`);
+
+  const raw = "";
+
+  const requestOptions = {
+    method: "POST",
+    headers: myHeaders,
+    body: raw,
+    redirect: "follow",
+  };
+
+  return fetch(
+    `https://ecommercev01.pythonanywhere.com/action/add-to-wishlist/?product_id=${id}`,
+    requestOptions,
   )
     .then((response) => response.json())
     .then((result) => {
