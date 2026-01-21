@@ -1,7 +1,7 @@
 import { FaArrowLeftLong, FaArrowRightLong, FaStar } from "react-icons/fa6";
 import "./Sales.css";
 import Box from "../box/Box";
-const Sales = ({ productData }) => {
+const Sales = ({ productData, setRestartId, setDeleteId }) => {
   return (
     <div>
       <div className="container">
@@ -48,7 +48,12 @@ const Sales = ({ productData }) => {
 
         <div className="cards">
           {productData?.map((item) => {
-            return <Box item={item} />;
+            return <Box
+              item={item}
+              setRestartId={setRestartId}
+              setDeleteId={setDeleteId}
+            />
+            
           })}
         </div>
         <div className="button">

@@ -35,7 +35,7 @@
 
 @keyframes anim {
   0% {
-    transform: translateY(-70px);
+    transform: translateZ(-70px);
     color: rgba(128, 128, 128, 0)
   }
   100% {

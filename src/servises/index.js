@@ -199,3 +199,26 @@ export const GetLikeProduct = (id) => {
       return error;
     });
 };
+
+export const DeleteToLike = (id) => {
+  const myHeaders = new Headers();
+  myHeaders.append("Authorization", `Bearer ${GetToken()}`);
+
+  const requestOptions = {
+    method: "DELETE",
+    headers: myHeaders,
+    redirect: "follow",
+  };
+
+  return fetch(
+    `https://ecommercev01.pythonanywhere.com/action/remove-from-wishlist/?product_id=${id}`,
+    requestOptions,
+  )
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    })
+    .catch((error) => {
+      return error;
+    });
+};

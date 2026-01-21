@@ -27,6 +27,8 @@ const App = () => {
   );
   const [product, setProduct] = useState(null);
   const [count, setCount] = useState(1);
+  const [restartId, setRestartId] = useState(null);
+  const [deleteId, setDeleteId] = useState(0);
   useEffect(() => {
     getCategory()?.then((data) => {
       setCategoryData(data);
@@ -35,7 +37,7 @@ const App = () => {
     getProductData()?.then((data) => {
       setProductData(data);
     });
-  }, []);
+  }, [restartId,deleteId]);
 
   return (
     <>
@@ -55,6 +57,8 @@ const App = () => {
                 productData={productData}
                 token={token}
                 setToken={setToken}
+                setRestartId={setRestartId}
+                setDeleteId={setDeleteId}
               />
             }
           />

@@ -60,9 +60,6 @@ const Login = ({ count, setCount, setToken }) => {
                   required
                   placeholder="Password"
                 />
-                <input value={addres} onInput={(e)=>{
-                  setAddres(e.target.value)
-                }} type="text" placeholder="Address"/>
                 <div className="btns22">
                   <button className="OneBtn">login</button>
                   <button className="TwoBtn">Forget Password?</button>

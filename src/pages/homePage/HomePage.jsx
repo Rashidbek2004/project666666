@@ -8,11 +8,11 @@ import Explore from "../../components/explore/Explore";
 import Arrival from "../arrival/Arrival";
 import Deliver from "../deliver/Deliver";
 
-const HomePage = ({ categoryData, productData, token, setToken }) => {
+const HomePage = ({ categoryData, productData, token, setToken, setRestartId, setDeleteId }) => {
   return (
     <>
       <Hero categoryData={categoryData} />
-      <Sales productData={productData} token={token} setToken={setToken} />
+      <Sales productData={productData} token={token} setToken={setToken} setRestartId={setRestartId} setDeleteId={setDeleteId} />
       <Categoy categoryData={categoryData} />
       {/* <Sales productData={productData}/> */}
 
